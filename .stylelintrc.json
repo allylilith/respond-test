@@ -1,0 +1,24 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "plugins": ["stylelint-declaration-strict-value"],
+  "ignoreFiles": ["dist/**", "storybook-static/**", "node_modules/**"],
+  "rules": {
+    "selector-class-pattern": null,
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/", "background", "fill", "stroke",
+        "font-size", "font-family", "font-weight", "line-height",
+        "/^margin/", "/^padding/", "gap", "row-gap", "column-gap",
+        "border-radius", "box-shadow", "z-index", "transition-duration"
+      ],
+      {
+        "ignoreValues": ["inherit", "currentcolor", "transparent", "0", "none", "auto", "unset", "initial", "100%", "50%"],
+        "disableFix": true,
+        "message": "Use a token: var(--...) from tokens/tokens.css, not a hard-coded value (${property}: ${value})."
+      }
+    ]
+  },
+  "overrides": [
+    { "files": ["tokens/**/*.css"], "rules": { "scale-unlimited/declaration-strict-value": null } }
+  ]
+}
